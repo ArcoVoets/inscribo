@@ -64,6 +64,7 @@ class EventsTable
                 EditAction::make()
                     ->hiddenLabel(),
                 ReplicateAction::make()
+                    ->excludeAttributes(collect(RegistrationStates::cases())->map(fn (RegistrationStates $state): string => "{$state->value}_registrations_count")->all())
                     ->schema([
                         TextInput::make('title')
                             ->label(__('admin.events.form.fields.title')),
